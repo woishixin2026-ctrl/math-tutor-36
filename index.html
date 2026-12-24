@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta name="theme-color" content="#1B997E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="数学拔升工作台" />
+  <link rel="manifest" href="manifest.json?v=medi-v4" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=medi-v4" />
+  <link rel="apple-touch-icon" href="icon.svg?v=medi-v4" />
+  <title>双孩数学拔升工作台 · 3–6 年级贯通 + 浅奥 + 奥数实练 + 双语</title>
+  <link rel="stylesheet" href="styles.css?v=medi-v4" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">∑</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>双孩数学拔升工作台</h1>
+            <span class="eyebrow-pill">G3 — G6 · 全阶贯通</span>
+          </div>
+          <p class="brand-sub">课内夯实 · 浅奥拔升 · 奥数实练 · 轻量双语</p>
+        </div>
+      </div>
+
+      <!-- 双用户独立档案切换（不绑定固定年级） -->
+      <div class="user-switcher" role="tablist" aria-label="切换独立学习档案">
+        <button type="button" id="btn-u1" class="user-pill active" data-user="u1">
+          <span class="dot dot-u1"></span>
+          <span id="label-u1">面窝</span>
+        </button>
+        <button type="button" id="btn-u2" class="user-pill" data-user="u2">
+          <span class="dot dot-u2"></span>
+          <span id="label-u2">豆皮</span>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <div class="nav-track">
+          <button type="button" id="btn-nav-learn" class="nav-btn active">知识图谱与练习</button>
+          <button type="button" id="btn-nav-mistakes" class="nav-btn">错题本 <span id="mistake-badge" class="badge">0</span></button>
+          <button type="button" id="btn-nav-vocab" class="nav-btn">双语词卡</button>
+        </div>
+        <button type="button" id="btn-open-cmd" class="cmd-trigger" title="快速搜索与跳转（Ctrl+K / ⌘K）">
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button type="button" id="btn-open-print" class="btn-outline">🖨️ A4 打印卷</button>
+        <button type="button" id="btn-open-settings" class="btn-icon" title="档案设置与备份" aria-label="档案设置与备份">⚙️</button>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-layout no-print">
+      <!-- 左侧：3–6 年级统一知识树 -->
+      <aside class="sidebar">
+        <div class="progress-card">
+          <div class="progress-eyebrow">
+            <span id="progress-user-badge" class="user-tag">面窝 · 独立学习档案</span>
+            <span id="progress-pct" class="progress-pct-num">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-done">已掌握 0 / 220 题</span>
+            <span id="progress-stars" class="stars-pill">⭐ 0 星</span>
+          </div>
+        </div>
+
+        <div class="tree-head">
+          <span class="sidebar-label">3–6 年级知识树（22 专题）</span>
+          <div class="grade-filter-pills" role="tablist" aria-label="按年级筛选知识树">
+            <button type="button" class="gf-pill active" data-gf="all">全部</button>
+            <button type="button" class="gf-pill" data-gf="3">3年</button>
+            <button type="button" class="gf-pill" data-gf="4">4年</button>
+            <button type="button" class="gf-pill" data-gf="5">5年</button>
+            <button type="button" class="gf-pill" data-gf="6">6年</button>
+          </div>
+        </div>
+        <div id="module-list" class="module-list"></div>
+      </aside>
+
+      <!-- 右侧：专题工作区 / 错题本 / 词卡 -->
+      <section class="workspace">
+        <!-- 视图1：专题学习 -->
+        <div id="view-learn">
+          <div id="module-header" class="module-header"></div>
+
+          <div class="concept-stack">
+            <div class="concept-box">
+              <div class="box-title-row">
+                <span class="box-title">💡 课内 → 浅奥 → 奥数思维桥梁</span>
+                <span class="mono-eyebrow">CORE BRIDGE</span>
+              </div>
+              <p id="module-core-idea" class="core-idea-text"></p>
+            </div>
+            <div class="visual-lab-box">
+              <div class="box-title-row">
+                <span class="box-title">🔬 交互图解实验室（先看操作步骤，再亲手试一试）</span>
+                <span class="mono-eyebrow lab-eyebrow">INTERACTIVE LAB</span>
+              </div>
+              <div id="module-diagram"></div>
+            </div>
+          </div>
+
+          <div class="vocab-strip">
+            <div class="vocab-strip-head">
+              <span>🔤 本单元轻量双语数学词（点击发音并查看例句与中文翻译）</span>
+              <span class="mono-eyebrow">BILINGUAL TERMS</span>
+            </div>
+            <div id="module-vocab" class="vocab-chips"></div>
+            <div id="vocab-preview" class="vocab-preview hidden"></div>
+          </div>
+
+          <div class="tier-tabs" role="tablist" aria-label="按难度筛选题目">
+            <button type="button" class="tier-tab active" data-tier="all">全部题目</button>
+            <button type="button" class="tier-tab" data-tier="foundation">① 课内夯实</button>
+            <button type="button" class="tier-tab" data-tier="olympiad">② 浅奥拔升</button>
+            <button type="button" class="tier-tab" data-tier="competition">③ 奥数实练</button>
+            <button type="button" class="tier-tab" data-tier="bilingual">④ 轻量双语</button>
+          </div>
+
+          <div id="problem-list" class="problem-list"></div>
+        </div>
+
+        <!-- 视图2：错题本 -->
+        <div id="view-mistakes" class="hidden">
+          <div class="view-header">
+            <div>
+              <span class="mono-eyebrow">REVIEW NOTEBOOK</span>
+              <h2 id="mistakes-title">专属错题本</h2>
+              <p class="muted">答错的题会自动收录到当前用户档案下，两位孩子互不干扰；重做答对后自动移出。</p>
+            </div>
+            <button type="button" id="btn-print-mistakes" class="btn-primary">🖨️ 打印错题巩固卷</button>
+          </div>
+          <div id="mistake-list" class="problem-list"></div>
+        </div>
+
+        <!-- 视图3：双语词卡 -->
+        <div id="view-vocab" class="hidden">
+          <div class="view-header">
+            <div>
+              <span class="mono-eyebrow">BILINGUAL VOCABULARY</span>
+              <h2>3–6 年级数学英文核心词卡</h2>
+              <p class="muted">每个词条均配有音标、释义、英文例句与中文翻译；点击卡片或喇叭图标即可朗读。</p>
+            </div>
+            <div class="vocab-filter-pills" id="vocab-grade-filter">
+              <button type="button" class="gf-pill active" data-vgf="all">全部</button>
+              <button type="button" class="gf-pill" data-vgf="3">3年</button>
+              <button type="button" class="gf-pill" data-vgf="4">4年</button>
+              <button type="button" class="gf-pill" data-vgf="5">5年</button>
+              <button type="button" class="gf-pill" data-vgf="6">6年</button>
+            </div>
+          </div>
+          <div id="all-vocab-grid" class="all-vocab-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ⌘K 快速跳转命令面板 -->
+    <div id="modal-cmd" class="modal cmd-modal hidden no-print" role="dialog" aria-modal="true" aria-label="快速搜索与跳转">
+      <div class="cmd-card">
+        <div class="cmd-search-row">
+          <span class="cmd-search-icon" aria-hidden="true">⌕</span>
+          <input type="text" id="cmd-input" class="cmd-input" placeholder="搜索 3–6 年级专题、错题本、双语词或切换用户…" autocomplete="off" />
+          <kbd class="cmd-esc">ESC</kbd>
+        </div>
+        <div id="cmd-list" class="cmd-list" role="listbox"></div>
+        <div class="cmd-foot">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span>
+          <span><kbd>Enter</kbd> 执行跳转</span>
+          <span><kbd>ESC</kbd> 关闭</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 打印预览弹窗 -->
+    <div id="modal-print" class="modal hidden no-print">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="mono-eyebrow">PRINT SHEET</span>
+            <h3>🖨️ 生成 A4 护眼纸质练习卷</h3>
+          </div>
+          <button type="button" class="modal-close" data-close="modal-print">✕</button>
+        </div>
+        <div class="modal-body">
+          <label class="form-row">
+            <span>出卷范围</span>
+            <select id="print-scope">
+              <option value="current">当前专题（全部四阶 10 题）</option>
+              <option value="current_adv">当前专题进阶卷（浅奥拔升 + 奥数实练）</option>
+              <option value="competition_all">全部 22 专题「奥数实练」压轴精选卷</option>
+              <option value="mistakes">当前用户错题本巩固卷</option>
+            </select>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="print-with-vocab" checked />
+            <span>卷首附带相关双语数学词汇表（含例句翻译）</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="print-with-answers" checked />
+            <span>另起一页附带「家长核对答案与思路解析」</span>
+          </label>
+          <p class="hint-text">提示：点击下方按钮后将调起浏览器打印，目标打印机可选择实体打印机或「另存为 PDF」。</p>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-outline" data-close="modal-print">取消</button>
+          <button type="button" id="btn-do-print" class="btn-primary">立即生成并打印 A4 卷</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设置与 AI 助手弹窗 -->
+    <div id="modal-settings" class="modal hidden no-print">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="mono-eyebrow">PREFERENCES & BACKUP</span>
+            <h3>⚙️ 独立用户设置、偏好与备份</h3>
+          </div>
+          <button type="button" class="modal-close" data-close="modal-settings">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-section">
+            <h4>两位独立学习者昵称（可自由刷 3–6 年级全部内容）</h4>
+            <div class="two-col">
+              <label class="form-row">
+                <span>用户 1 称呼</span>
+                <input type="text" id="input-name-u1" placeholder="例如：面窝" />
+              </label>
+              <label class="form-row">
+                <span>用户 2 称呼</span>
+                <input type="text" id="input-name-u2" placeholder="例如：豆皮" />
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-section">
+            <h4>界面与学习偏好</h4>
+            <div class="switch-list">
+              <div class="switch-row">
+                <div class="switch-copy">
+                  <div class="switch-title">双语题默认展开中文对照</div>
+                  <div class="switch-desc">开启后进入双语题目直接显示中文翻译</div>
+                </div>
+                <button type="button" id="pref-auto-trans" class="medi-switch" role="switch" aria-checked="false" aria-label="双语题默认展开中文对照">
+                  <span class="medi-switch-knob"></span>
+                </button>
+              </div>
+              <div class="switch-row">
+                <div class="switch-copy">
+                  <div class="switch-title">开启加暖护眼纸质底色</div>
+                  <div class="switch-desc">在柔薄荷白与温和米纸底之间自由切换</div>
+                </div>
+                <button type="button" id="pref-warm-paper" class="medi-switch" role="switch" aria-checked="false" aria-label="开启加暖护眼纸质底色">
+                  <span class="medi-switch-knob"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-section">
+            <h4>可选：接入 Gemini AI 苏格拉底讲题助手</h4>
+            <label class="form-row">
+              <span>Gemini API Key（选填，仅保存在本机浏览器）</span>
+              <input type="password" id="input-gemini-key" placeholder="不填也可 100% 离线使用内置三步引导提示" />
+            </label>
+            <p class="hint-text">填写后，孩子每道题都可以输入“我是这么想的…”，AI 会用小学口吻一步步启发提问，不直接剧透答案。</p>
+          </div>
+
+          <div class="setting-section">
+            <h4>学习进度备份（含两位用户的全部记录）</h4>
+            <div class="btn-row">
+              <button type="button" id="btn-export-data" class="btn-outline">导出进度 JSON</button>
+              <button type="button" id="btn-import-data" class="btn-outline">导入进度 JSON</button>
+              <input type="file" id="file-import" accept=".json" class="hidden" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-outline" data-close="modal-settings">关闭</button>
+          <button type="button" id="btn-save-settings" class="btn-primary">保存设置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 专供 @media print 使用的 A4 纸质卷容器 -->
+    <div id="print-sheet" class="print-only"></div>
+
+    <!-- 全局轻提示 -->
+    <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="data/grade3.js?v=medi-v4"></script>
+  <script src="data/grade4.js?v=medi-v4"></script>
+  <script src="data/grade5.js?v=medi-v4"></script>
+  <script src="data/grade6.js?v=medi-v4"></script>
+  <script src="visuals.js?v=medi-v4"></script>
+  <script src="app.js?v=medi-v4"></script>
+</body>
+</html>
