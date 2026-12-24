@@ -1148,10 +1148,99 @@
 
   render();
 
-  // 仅在 HTTPS 或 localhost 下注册离线缓存 Service Worker（不影响 file:// 本地打开）
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  // ===== iPad 本机缓存优先 Service Worker + 后台静默更新 + 一键刷新 =====
+  const APP_VERSION = 'v5';
+  const canUseSW =
+    'serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+
+  let swRegistration = null;
+  let waitingWorker = null;
+  let refreshingForUpdate = false;
+
+  const updateBanner = document.getElementById('update-banner');
+  const applyUpdateBtn = document.getElementById('btn-apply-update');
+  const dismissUpdateBtn = document.getElementById('btn-dismiss-update');
+  const checkUpdateBtn = document.getElementById('btn-check-update');
+
+  function showUpdateBanner(worker) {
+    waitingWorker = worker || waitingWorker;
+    if (updateBanner) updateBanner.classList.remove('hidden');
+  }
+
+  function applyPendingUpdate() {
+    if (waitingWorker) {
+      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    } else {
+      window.location.reload();
+    }
+  }
+
+  if (applyUpdateBtn) applyUpdateBtn.addEventListener('click', applyPendingUpdate);
+  if (dismissUpdateBtn) dismissUpdateBtn.addEventListener('click', () => {
+    if (updateBanner) updateBanner.classList.add('hidden');
+  });
+
+  if (checkUpdateBtn) {
+    checkUpdateBtn.addEventListener('click', async () => {
+      if (!canUseSW) {
+        showToast('当前为本地文件模式，直接刷新浏览器即可获取最新版', 2600);
+        return;
+      }
+      if (!swRegistration) {
+        showToast('离线加速服务正在初始化，请稍后再试', 2400);
+        return;
+      }
+      showToast('正在后台检查新版本…', 1800);
+      try {
+        await swRegistration.update();
+        if (swRegistration.waiting) {
+          showUpdateBanner(swRegistration.waiting);
+          showToast('已发现新版本，点击底部「立即更新」即可切换！', 3200);
+        } else if (swRegistration.installing) {
+          showToast('正在下载新版本，完成后会提示一键刷新…', 3000);
+        } else {
+          showToast(`当前已是最新版本（${APP_VERSION}）！`, 2400);
+        }
+      } catch {
+        showToast('检查更新失败（可能当前处于离线状态，不影响刷题）', 3000);
+      }
+    });
+  }
+
+  if (canUseSW) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshingForUpdate) return;
+      refreshingForUpdate = true;
+      window.location.reload();
+    });
+
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js?v=medi-v4').catch(() => {});
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          swRegistration = reg;
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            showUpdateBanner(reg.waiting);
+          }
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner(newWorker);
+              }
+            });
+          });
+        })
+        .catch(() => {});
+    });
+
+    // 切回前台时后台静默检查更新，绝不阻塞打开速度
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && swRegistration) {
+        swRegistration.update().catch(() => {});
+      }
     });
   }
 })();
