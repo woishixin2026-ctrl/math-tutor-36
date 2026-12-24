@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="数学拔升工作台" />
-  <link rel="manifest" href="manifest.json?v=medi-v4" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg?v=medi-v4" />
-  <link rel="apple-touch-icon" href="icon.svg?v=medi-v4" />
+  <link rel="manifest" href="manifest.json?v=medi-v5" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=medi-v5" />
+  <link rel="apple-touch-icon" href="icon.svg?v=medi-v5" />
   <title>双孩数学拔升工作台 · 3–6 年级贯通 + 浅奥 + 奥数实练 + 双语</title>
-  <link rel="stylesheet" href="styles.css?v=medi-v4" />
+  <link rel="stylesheet" href="styles.css?v=medi-v5" />
 </head>
 <body>
   <div class="app-shell">
@@ -285,6 +285,15 @@
               <input type="file" id="file-import" accept=".json" class="hidden" />
             </div>
           </div>
+
+          <div class="setting-section">
+            <h4>应用版本与离线加速</h4>
+            <div class="btn-row" style="align-items: center;">
+              <button type="button" id="btn-check-update" class="btn-outline">🔄 检查并更新到最新版</button>
+              <span class="hint-text">当前版本：<strong>v5（本机缓存优先 · 断网秒开）</strong></span>
+            </div>
+            <p class="hint-text" style="margin-top: 6px;">打开时直接读取 iPad 本机缓存，同时后台静默检查更新；发现新版会提示一键刷新，面窝和豆皮的进度不会丢失。</p>
+          </div>
         </div>
         <div class="modal-foot">
           <button type="button" class="btn-outline" data-close="modal-settings">关闭</button>
@@ -296,15 +305,22 @@
     <!-- 专供 @media print 使用的 A4 纸质卷容器 -->
     <div id="print-sheet" class="print-only"></div>
 
+    <!-- 发现新版本提示条 -->
+    <div id="update-banner" class="update-banner hidden no-print" role="status" aria-live="polite">
+      <span>✨ 发现新版本，进度不会丢失</span>
+      <button type="button" id="btn-apply-update" class="update-btn">立即更新</button>
+      <button type="button" id="btn-dismiss-update" class="update-dismiss" aria-label="暂不更新">✕</button>
+    </div>
+
     <!-- 全局轻提示 -->
     <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="data/grade3.js?v=medi-v4"></script>
-  <script src="data/grade4.js?v=medi-v4"></script>
-  <script src="data/grade5.js?v=medi-v4"></script>
-  <script src="data/grade6.js?v=medi-v4"></script>
-  <script src="visuals.js?v=medi-v4"></script>
-  <script src="app.js?v=medi-v4"></script>
+  <script src="data/grade3.js?v=medi-v5"></script>
+  <script src="data/grade4.js?v=medi-v5"></script>
+  <script src="data/grade5.js?v=medi-v5"></script>
+  <script src="data/grade6.js?v=medi-v5"></script>
+  <script src="visuals.js?v=medi-v5"></script>
+  <script src="app.js?v=medi-v5"></script>
 </body>
 </html>
