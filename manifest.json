@@ -1,0 +1,19 @@
+{
+  "name": "双孩数学拔升工作台",
+  "short_name": "数学工作台",
+  "description": "人教版 3–6 年级贯通 + 浅奥拔升 + 奥数实练 + 轻量双语数学",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F7F5",
+  "theme_color": "#1B997E",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
