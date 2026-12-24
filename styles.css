@@ -1548,6 +1548,60 @@ kbd {
 .hint-text { font-size: 12px; color: var(--muted); margin: 0; }
 .empty-state { background: var(--surface); border: 1px dashed var(--mint-tint); border-radius: var(--radius); padding: 40px 20px; text-align: center; color: var(--muted); font-weight: 600; }
 
+.update-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--emerald);
+  color: #FFFFFF;
+  padding: 9px 10px 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(27, 153, 126, 0.34);
+  z-index: 105;
+  max-width: min(92vw, 480px);
+  white-space: nowrap;
+}
+
+.update-btn {
+  border: none;
+  background: #FFFFFF;
+  color: var(--emerald-dark);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.update-btn:hover {
+  background: var(--mint-soft);
+}
+
+.update-dismiss {
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.update-dismiss:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
 .toast {
   position: fixed;
   left: 50%;
